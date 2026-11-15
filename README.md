@@ -107,3 +107,7 @@ fish_indent -w functions/pull_all_repos.fish
 and exercise it against a throwaway tree rather than your real repos — a few
 clones of one upstream, one of them dirty, one under `node_modules` to confirm
 pruning still skips it.
+
+## License
+
+[MIT](LICENSE)

@@ -1,4 +1,5 @@
-# Completions for git_pull_all
+# Completions for git_pull_all. This name always pulls, so --ff and --pull are
+# deliberately absent; see completions/git_sync_all.fish for the full set.
 complete -c git_pull_all -s v -l version -d "Print version" -x
 complete -c git_pull_all -s h -l help -d "Print help" -x
 complete -c git_pull_all -l rebase -d "Pass --rebase to git pull"

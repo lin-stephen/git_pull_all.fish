@@ -17,8 +17,8 @@ across dozens of repos cannot produce a conflict, cannot create a merge commit
 you did not plan, and is safe in a repo with dirty files or a detached HEAD.
 You then see what changed and decide what to merge.
 
-Fish port of the team's `pull_all_repos.sh` v1.2.0 (the fast, prune-based
-version).
+Fish port of a `pull_all_repos.sh` shell script, v1.2.0 (the fast,
+prune-based version).
 
 ## Install
 
@@ -72,24 +72,24 @@ way.
 ## Use
 
 ```fish
-git_sync_all                       # survey every repo under the current directory
-git_sync_all ~/titansoft/git       # survey every repo under that directory
-git_sync_all ~/titansoft/git --ff  # and fast-forward the ones that are safe
-git_sync_all . -j 16               # 16 parallel fetches instead of 8
-git_sync_all . --tags              # extra args are forwarded to git fetch
+git_sync_all             # survey every repo under the current directory
+git_sync_all ~/git       # survey every repo under that directory
+git_sync_all ~/git --ff  # and fast-forward the ones that are safe
+git_sync_all . -j 16     # 16 parallel fetches instead of 8
+git_sync_all . --tags    # extra args are forwarded to git fetch
 git_sync_all --help
 ```
 
 One line per repository, then a summary:
 
 ```
-  current      ~/titansoft/git/alpha    main
-  behind 3     ~/titansoft/git/bravo    main
-  ahead 2      ~/titansoft/git/charlie  main  unpushed commits
-  diverged     ~/titansoft/git/delta    main  +1 -4, merge or rebase by hand
-  no upstream  ~/titansoft/git/echo     wip
-  detached     ~/titansoft/git/foxtrot  HEAD is not on a branch
-  FAILED       ~/titansoft/git/golf     fatal: could not read Username for ...
+  current      ~/git/alpha    main
+  behind 3     ~/git/bravo    main
+  ahead 2      ~/git/charlie  main  unpushed commits
+  diverged     ~/git/delta    main  +1 -4, merge or rebase by hand
+  no upstream  ~/git/echo     wip
+  detached     ~/git/foxtrot  HEAD is not on a branch
+  FAILED       ~/git/golf     fatal: could not read Username for ...
 ```
 
 Exit status is 0 only when every fetch succeeded. Being behind, ahead, or
@@ -110,9 +110,9 @@ skips tells you why: `dirty, not fast-forwarded`.
 ### Still want a pull?
 
 ```fish
-git_pull_all                   # every repo under the current directory
-git_pull_all ~/titansoft/git   # every repo under that directory
-git_pull_all . --rebase        # extra args are forwarded to git pull
+git_pull_all             # every repo under the current directory
+git_pull_all ~/git       # every repo under that directory
+git_pull_all . --rebase  # extra args are forwarded to git pull
 ```
 
 `git_pull_all` is `git_sync_all --pull`. Each repo is pulled with `--autostash`,
@@ -153,8 +153,7 @@ completions/git_pull_all.fish        tab completions, without the fetch-only fla
 
 ## Contributing
 
-Improvements welcome, from inside or outside the company — fork, branch, pull
-request.
+Improvements welcome — fork, branch, pull request.
 
 A Fisher install is a *copy*, so edits to your clone don't reach your shell
 until you `fisher update`. While iterating it's easier to point fish at the

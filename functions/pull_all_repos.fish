@@ -1,5 +1,5 @@
 # pull_all_repos.fish
-# Backwards-compatible alias for git_pull_all, matching the team's original
+# Backwards-compatible alias for git_pull_all, matching the original
 # pull_all_repos.sh. Like git_pull_all, it pulls; it does not fetch.
 #
 # --wraps makes fish reuse git_pull_all's completions, so there is no separate

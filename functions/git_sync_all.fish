@@ -58,10 +58,10 @@ function git_sync_all --description "git fetch (or pull) every repo under a dire
         echo "  value may be read as DIR."
         echo
         echo "Examples:"
-        echo "  git_sync_all                       # survey every repo under cwd"
-        echo "  git_sync_all ~/titansoft/git       # survey that directory"
-        echo "  git_sync_all ~/titansoft/git --ff  # and fast-forward safe repos"
-        echo "  git_sync_all . --pull --rebase     # old behaviour, with --rebase"
+        echo "  git_sync_all                    # survey every repo under cwd"
+        echo "  git_sync_all ~/git              # survey that directory"
+        echo "  git_sync_all ~/git --ff         # and fast-forward safe repos"
+        echo "  git_sync_all . --pull --rebase  # old behaviour, with --rebase"
         return 0
     end
 
